@@ -1,6 +1,10 @@
 # Kitab Khata — Book Seller App
 
-A responsive HTML/CSS/JavaScript app for recording purchases, daily sales, profit, quantities and receipt files. It is prepared for Supabase, Google Drive and Netlify.
+A responsive HTML/CSS/JavaScript app for recording purchases, daily sales, profit, quantities and receipt files. It supports books, notebooks, pens, paper products, art supplies, school supplies, office stationery, bags, printing services and custom items. It is prepared for Supabase, Google Drive and Netlify.
+
+## Product categories
+
+The transaction form includes a product category selector. Category and item information are stored inside the existing `book` database column in a compatible format, so an existing Supabase database does not need a migration. Older records automatically appear under the Books category.
 
 ## Try it first
 
