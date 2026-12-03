@@ -6,6 +6,10 @@ A responsive HTML/CSS/JavaScript app for recording purchases, daily sales, profi
 
 The transaction form includes a product category selector. Category and item information are stored inside the existing `book` database column in a compatible format, so an existing Supabase database does not need a migration. Older records automatically appear under the Books category.
 
+## Optional purchase receipt
+
+The Purchase form includes an optional JPG, PNG or PDF receipt field. A purchase saves normally when this field is empty. When a receipt is selected, it uploads to Google Drive, appears in the receipt archive, and its Drive link is attached to the purchase record. No Supabase migration is required because the existing `receipt_url` column is used.
+
 ## Try it first
 
 Open `index.html`. Without cloud keys, the app uses demo mode and stores data in the browser. You can add/delete transactions, filter reports, export CSV and test the receipt list.
