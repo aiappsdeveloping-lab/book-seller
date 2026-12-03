@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#153f38">
+  <title>Kitab Khata — Book Seller</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">ک</span><div><strong>Kitab Khata</strong><small>Book Seller</small></div></div>
+      <nav aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-view="purchases"><span>↓</span> Purchases</button>
+        <button class="nav-item" data-view="sales"><span>↑</span> Daily Sales</button>
+        <button class="nav-item" data-view="receipts"><span>▤</span> Receipts</button>
+        <button class="nav-item" data-view="reports"><span>◫</span> Reports</button>
+      </nav>
+      <div class="sidebar-card"><span>☁</span><div><strong>Cloud ready</strong><small>Supabase + Google Drive</small></div></div>
+      <button class="nav-item bottom" id="settingsBtn"><span>⚙</span> Setup & Settings</button>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div><p class="eyebrow" id="todayLabel"></p><h1 id="pageTitle">Business overview</h1></div>
+        <div class="top-actions"><button class="mode-badge mode-button" id="modeBadge">Demo mode</button><button class="primary-btn" id="quickAddBtn">+ Add transaction</button></div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="hero-card">
+          <div><span class="hero-kicker">TODAY'S NET POSITION</span><h2 id="todayNet">Rs. 0</h2><p id="heroSummary">Add your first sale or purchase to begin.</p></div>
+          <div class="hero-art" aria-hidden="true"><span>BOOKS</span><i></i><b></b></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon green">↑</span><div><small>Today's sales</small><strong id="todaySales">Rs. 0</strong><em id="salesCount">0 entries</em></div></article>
+          <article class="stat-card"><span class="stat-icon amber">↓</span><div><small>Total purchases</small><strong id="totalPurchases">Rs. 0</strong><em id="purchaseCount">0 entries</em></div></article>
+          <article class="stat-card"><span class="stat-icon blue">▤</span><div><small>Gross profit</small><strong id="grossProfit">Rs. 0</strong><em>Based on sale cost</em></div></article>
+          <article class="stat-card"><span class="stat-icon purple">▣</span><div><small>Books sold</small><strong id="booksSold">0</strong><em>All recorded sales</em></div></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel chart-panel"><div class="panel-head"><div><small>PERFORMANCE</small><h3>Sales this week</h3></div><span class="pill">Last 7 days</span></div><div class="chart" id="salesChart"></div></article>
+          <article class="panel"><div class="panel-head"><div><small>ACTIVITY</small><h3>Recent transactions</h3></div><button class="text-btn" data-go="reports">View all</button></div><div id="recentList" class="activity-list"></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="purchasesView"><div class="section-head"><div><p>Record books received from publishers or suppliers.</p></div><button class="primary-btn" data-open="purchase">+ New purchase</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Supplier</th><th>Invoice</th><th>Books / Qty</th><th>Amount</th><th>Receipt</th><th></th></tr></thead><tbody id="purchasesTable"></tbody></table></div></div></section>
+      <section class="view" id="salesView"><div class="section-head"><div><p>Record each day's counter, school or online sales.</p></div><button class="primary-btn" data-open="sale">+ New sale</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Customer / Channel</th><th>Book</th><th>Qty</th><th>Sale</th><th>Profit</th><th></th></tr></thead><tbody id="salesTable"></tbody></table></div></div></section>
+      <section class="view" id="receiptsView"><div class="upload-card" id="dropZone"><span>☁</span><h2>Save purchase receipts</h2><p>Upload JPG, PNG or PDF files. Connected accounts save them to your Google Drive folder.</p><button class="primary-btn" id="uploadBtn">Choose receipt</button><input id="receiptInput" type="file" accept="image/jpeg,image/png,application/pdf" hidden><small>Maximum file size: 4 MB</small></div><div class="panel"><div class="panel-head"><div><small>DOCUMENTS</small><h3>Saved receipts</h3></div></div><div id="receiptGrid" class="receipt-grid"></div></div></section>
+      <section class="view" id="reportsView"><div class="report-toolbar"><div><label for="reportFrom">From</label><input type="date" id="reportFrom"></div><div><label for="reportTo">To</label><input type="date" id="reportTo"></div><button class="secondary-btn" id="exportCsvBtn">Export CSV</button><button class="primary-btn" onclick="window.print()">Print report</button></div><div class="stats-grid report-stats" id="reportStats"></div><div class="panel"><div class="panel-head"><div><small>LEDGER</small><h3>Transaction report</h3></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Party / Book</th><th>Quantity</th><th>Amount</th><th>Profit</th></tr></thead><tbody id="reportTable"></tbody></table></div></div></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="transactionModal" hidden><div class="modal"><button class="modal-close" data-close>×</button><p class="eyebrow">NEW ENTRY</p><h2 id="modalTitle">Add transaction</h2><div class="type-switch"><button class="active" data-type="sale">Daily sale</button><button data-type="purchase">Purchase</button></div><form id="transactionForm"><input type="hidden" id="transactionType" value="sale"><div class="form-grid"><label>Date<input required type="date" id="txDate"></label><label id="partyLabel">Customer / Channel<input required id="txParty" placeholder="e.g. Counter sale"></label><label>Book title<input required id="txBook" placeholder="e.g. Class 5 English"></label><label>Quantity<input required min="1" type="number" id="txQty" value="1"></label><label id="costLabel">Cost per book<input required min="0" step="0.01" type="number" id="txCost" value="0"></label><label id="priceLabel">Sale price per book<input required min="0" step="0.01" type="number" id="txPrice" value="0"></label><label id="invoiceLabel" class="hidden">Invoice number<input id="txInvoice" placeholder="INV-001"></label></div><button class="primary-btn full" type="submit">Save transaction</button></form></div></div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden><div class="modal settings-modal"><button class="modal-close" data-close>×</button><p class="eyebrow">CONNECTION</p><h2>Setup & Settings</h2><p class="modal-copy">The app currently works in demo mode on this device. Follow the included setup guide to connect Supabase, Google Drive and Netlify.</p><div class="setup-list"><div><span>1</span><p><strong>Supabase</strong><small>Authentication and transaction database</small></p></div><div><span>2</span><p><strong>Google Drive</strong><small>Private receipt and invoice storage</small></p></div><div><span>3</span><p><strong>Netlify</strong><small>Hosting and secure upload function</small></p></div></div><button class="secondary-btn full" id="clearDemoBtn">Clear demo data</button></div></div>
+  <div class="modal-backdrop" id="authModal" hidden><div class="modal"><button class="modal-close" data-close>×</button><p class="eyebrow">SECURE ACCOUNT</p><h2>Sign in to Kitab Khata</h2><p class="modal-copy">Use your email and password to access your private business records.</p><form id="authForm"><div class="form-grid one-col"><label>Email<input required type="email" id="authEmail" placeholder="you@example.com"></label><label>Password<input required minlength="6" type="password" id="authPassword" placeholder="Minimum 6 characters"></label></div><button class="primary-btn full" type="submit">Sign in</button><button class="text-btn auth-alt" id="signUpBtn" type="button">Create a new account</button></form><button class="secondary-btn full hidden" id="signOutBtn">Sign out</button></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

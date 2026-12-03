@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#153f38">
+  <title>Privacy Policy — Kitab Khata</title>
+  <style>
+    :root{font-family:Arial,sans-serif;color:#18312d;background:#f4f4ef}*{box-sizing:border-box}body{margin:0;line-height:1.7}.bar{background:#153f38;color:white;padding:18px 24px}.bar a{color:white;text-decoration:none;font-weight:700}.page{max-width:850px;margin:40px auto;padding:36px;background:white;border:1px solid #dfe5e1;border-radius:16px;box-shadow:0 16px 40px rgba(26,55,49,.08)}h1,h2{font-family:Georgia,serif}h1{margin-top:0}h2{margin-top:30px;font-size:20px}p,li{font-size:16px}.updated{color:#6e7f7b}.back{display:inline-block;margin-top:22px;color:#155b4c;font-weight:700}@media(max-width:700px){.page{margin:16px;padding:24px;border-radius:12px}}
+  </style>
+</head>
+<body>
+  <header class="bar"><a href="/">Kitab Khata · Book Seller</a></header>
+  <main class="page">
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 2 December 2026</p>
+    <p>Kitab Khata is a bookkeeping application for recording book purchases, daily sales, quantities, profit estimates and related receipts. This policy explains how information is handled when the application is used.</p>
+
+    <h2>Information processed</h2>
+    <p>The application may process transaction details entered by the user, including dates, supplier or customer names, book titles, quantities, prices, invoice references and receipt files. Account email addresses may be processed through Supabase Authentication when cloud mode is enabled.</p>
+
+    <h2>Google Drive access</h2>
+    <p>Google Drive access is used only to create and store receipt images or PDF documents requested by the user. The application requests the limited <code>drive.file</code> permission. It does not request general access to browse, modify or delete unrelated files in the user's Google Drive.</p>
+
+    <h2>How information is stored</h2>
+    <ul>
+      <li>In demo mode, transaction information is stored locally in the user's browser.</li>
+      <li>When cloud mode is configured, transaction records may be stored in the application's Supabase database.</li>
+      <li>Uploaded receipt files are stored in the connected user's Google Drive.</li>
+      <li>OAuth credentials and refresh tokens are kept as private server environment variables and are not placed in browser code.</li>
+    </ul>
+
+    <h2>Use and sharing</h2>
+    <p>Information is used only to provide the application's bookkeeping, reporting and receipt-storage functions. Kitab Khata does not sell user information or use Google Drive data for advertising. Information is shared with service providers only as necessary to operate the application, including Supabase, Netlify and Google Drive.</p>
+
+    <h2>Retention and deletion</h2>
+    <p>Users control the records and receipts they create. Local demo information can be cleared from the application settings or browser storage. Cloud records can be deleted through the application. Google Drive receipts can also be managed directly from the user's Google Drive account.</p>
+
+    <h2>Security</h2>
+    <p>Reasonable technical safeguards are used, including server-side OAuth credentials, HTTPS hosting and database access controls. No internet service can guarantee complete security, so users should protect their account passwords and avoid uploading unnecessary sensitive information.</p>
+
+    <h2>Policy changes</h2>
+    <p>This policy may be updated when application features or connected services change. The latest version will remain available on this page.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy may be sent to the developer through the support email displayed on the Google authorization consent screen.</p>
+    <a class="back" href="/">Return to Kitab Khata</a>
+  </main>
+</body>
+</html>
